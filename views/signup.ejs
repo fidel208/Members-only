@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="/stylesheet/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Create Account</h1>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Register your credentials to gain entry to the perimeter.</p>
+
+        <!-- Display server-side input validation errors -->
+        <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+            <ul class="error-list">
+                <% errors.forEach(error => { %>
+                    <li><%= error.msg %></li>
+                <% }) %>
+            </ul>
+        <% } %>
+
+        <div class="form-box">
+            <form action="/signup" method="POST">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" class="form-control" value="<%= typeof data !== 'undefined' ? data.first_name : '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" class="form-control" value="<%= typeof data !== 'undefined' ? data.last_name : '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Email Address (Username)</label>
+                    <input type="email" id="username" name="username" class="form-control" value="<%= typeof data !== 'undefined' ? data.username : '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Minimum 6 characters" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Re-enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+            </form>
+        </div>
+
+        <p style="margin-top: 25px; text-align: center; color: var(--text-muted);">
+            Already registered? <a href="/login">Log In here</a>.
+        </p>
+    </div>
+</body>
+</html>

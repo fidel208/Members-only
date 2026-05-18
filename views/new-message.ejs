@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New message</title>
+    <link rel="stylesheet" href="/stylesheet/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Write a New Secret Message</h1>
+      <p style="color: var(--text-muted); margin-bottom: 25px">
+        Your message will be displayed publicly on the dashboard feed, but your
+        identity will remain securely hidden from outside visitors.
+      </p>
+
+      <div class="form-box">
+        <form action="/new-message" method="POST">
+          <div class="form-group">
+            <label for="title">Message Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              class="form-control"
+              placeholder="Give your secret a headline"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="text">Message Content</label>
+            <textarea
+              id="text"
+              name="text"
+              class="form-control"
+              rows="6"
+              placeholder="Whisper your secret here..."
+              required
+              style="resize: vertical"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="width: 100%; margin-top: 10px"
+          >
+            Publish to Board ✍️
+          </button>
+        </form>
+      </div>
+
+      <p style="margin-top: 25px">
+        <a href="/">← Cancel and Return to Dashboard</a>
+      </p>
+    </div>
+  </body>
+</html>

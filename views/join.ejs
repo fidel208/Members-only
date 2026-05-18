@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the club</title>
+    <link rel="stylesheet" href="/stylesheet/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Secret Entrance</h1>
+        
+        <% if (currentUser) { %>
+            <% if (currentUser.membership_status) { %>
+                <div class="form-box" style="border-color: var(--accent-green); text-align: center; padding: 40px 20px;">
+                    <span style="font-size: 3rem;">🎉</span>
+                    <h2 style="color: var(--accent-green); margin-top: 15px;">Access Unlocked</h2>
+                    <p style="color: var(--text-muted);">You are an official member. You can now see the identity of all agents and their corresponding timestamps on the feed.</p>
+                    <a href="/" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">Go to Dashboard</a>
+                </div>
+            <% } else { %>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Prove your identity. Input the secret passkey below to claim full membership authorization.</p>
+                
+                <% if (typeof error !== 'undefined') { %>
+                    <ul class="error-list" style="margin-bottom: 20px;">
+                        <li><%= error %></li>
+                    </ul>
+                <% } %>
+
+                <div class="form-box">
+                    <form action="/join" method="POST">
+                        <div class="form-group">
+                            <label for="passcode">Clubhouse Passcode</label>
+                            <input type="text" id="passcode" name="passcode" class="form-control" placeholder="Enter secret code" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Verify Security Clearance</button>
+                    </form>
+                </div>
+                <p style="margin-top: 25px;"><a href="/">← Return to Dashboard</a></p>
+            <% } %>
+        <% } else { %>
+            <div class="form-box" style="text-align: center;">
+                <p>Authentication required to access this portal.</p>
+                <a href="/login" class="btn btn-primary">Log In</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

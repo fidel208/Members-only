@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="/stylesheet/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Clubhouse Control Center</h1>
+        
+        <% if (currentUser) { %>
+            <% if (currentUser.is_admin) { %>
+                <div class="form-box" style="border-color: var(--accent-red); text-align: center; padding: 40px 20px;">
+                    <span style="font-size: 3rem;">🛡️</span>
+                    <h2 style="color: var(--accent-red); margin-top: 15px;">Administrator Clearance Active</h2>
+                    <p style="color: var(--text-muted);">You have master override permissions. You can view all hidden metadata and delete any message permanently from the dashboard feed.</p>
+                    <a href="/" class="btn btn-primary" style="margin-top: 15px; display: inline-block; background-color: var(--accent-red);">Go to Dashboard</a>
+                </div>
+            <% } else { %>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Elevated privileges required. Input the master administration key to unlock destructive moderation tools.</p>
+                
+                <% if (typeof error !== 'undefined') { %>
+                    <ul class="error-list" style="margin-bottom: 20px;">
+                        <li><%= error %></li>
+                    </ul>
+                <% } %>
+
+                <div class="form-box">
+                    <form action="/admin" method="POST">
+                        <div class="form-group">
+                            <label for="admin_passcode">Master Key</label>
+                            <input type="password" id="admin_passcode" name="admin_passcode" class="form-control" placeholder="Enter administrative key" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; background-color: var(--accent-red);">
+                            Authorize Administrative Rights
+                        </button>
+                    </form>
+                </div>
+                <p style="margin-top: 25px;"><a href="/">← Return to Dashboard</a></p>
+            <% } %>
+        <% } else { %>
+            <div class="form-box" style="text-align: center;">
+                <p>Authentication required to access administrative portals.</p>
+                <a href="/login" class="btn btn-primary">Log In</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

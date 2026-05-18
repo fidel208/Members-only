@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link rel="stylesheet" href="/stylesheet/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Welcome to the Clubhouse Dashboard</h1>
+        </header>
+
+        <nav>
+            <% if (currentUser) { %>
+                <p>User: <strong><%= currentUser.username %></strong></p>
+                <p style="margin-bottom: 15px;">Clearance: 
+                    <% if (currentUser.is_admin) { %>
+                        <span class="badge badge-admin">Admin</span>
+                    <% } else if (currentUser.membership_status) { %>
+                        <span class="badge badge-member">Club Member</span>
+                    <% } else { %>
+                        <span class="badge badge-outsider">Outsider</span> 
+                        <a href="/join" style="font-size: 0.85rem; margin-left: 5px;">(Enter Passcode)</a>
+                    <% } %>
+                </p>
+                <a href="/new-message" style="color: var(--accent-green); margin-right: 15px;">✍️ Write Secret</a>
+                <a href="/admin" style="color: var(--text-muted); margin-right: 15px;">🛡️ Admin Panel</a>
+                <a href="/logout" style="color: var(--accent-red);">Log Out</a>
+            <% } else { %>
+                <p>Viewing the perimeter from the outside.</p>
+                <a href="/login">Log In</a> | <a href="/signup">Create Account</a>
+            <% } %>
+        </nav>
+
+        <h2 class="feed-title">Whispered Secrets</h2>
+
+        <% if (messages && messages.length > 0) { %>
+            <% messages.forEach(message => { %>
+                <div class="message-card">
+                    <h3><%= message.title %></h3>
+                    <p><%= message.text %></p>
+                    
+                    <% if (currentUser && (currentUser.membership_status || currentUser.is_admin)) { %>
+                        <div class="meta-info revealed">
+                            🟢 <strong>Agent:</strong> <%= message.first_name %> <%= message.last_name %> <br>
+                            📅 <strong>Timestamp:</strong> <%= new Date(message.timestamp).toLocaleString() %>
+                        </div>
+                    <% } else { %>
+                        <div class="meta-info">
+                            🕵️ <strong>Author:</strong> [ANONYMOUS] <br>
+                            🔒 <em>Unlock membership credentials to view metadata.</em>
+                        </div>
+                    <% } %>
+
+                    <% if (currentUser && currentUser.is_admin) { %>
+                        <form action="/message/<%= message.id %>/delete" method="POST" style="margin-top: 15px;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Erase this record completely?');">
+                                🗑️ Secure Delete
+                            </button>
+                        </form>
+                    <% } %>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p style="color: var(--text-muted);">The floor is quiet. No messages recorded yet.</p>
+        <% } %>
+    </div>
+</body>
+</html>
