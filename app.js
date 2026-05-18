@@ -8,7 +8,7 @@ const pool = require("./db/pool");
 
 const app = express();
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, "public")));
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
@@ -53,5 +53,7 @@ app.get("/", async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Clubhouse server running on port ${PORT}`));
+const PORT = process.env.PORT || 10000; // Render defaults to 10000 if PORT isn't set
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Clubhouse server running on port ${PORT}`);
+});
